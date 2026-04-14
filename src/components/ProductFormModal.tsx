@@ -1,7 +1,7 @@
 import React from 'react';
-import { Modal, Text } from '@mantine/core';
 import ProductForm from './ProductForm';
 import { Product } from '../types/product';
+import SimpleModal from './SimpleModal';
 
 interface ProductFormModalProps {
   opened: boolean;
@@ -24,13 +24,17 @@ const ProductFormModal: React.FC<ProductFormModalProps> = ({
   };
 
   return (
-    <Modal opened={opened} onClose={onClose} title={<Text fw={600}>{title}</Text>} size="lg">
+    <SimpleModal
+      isOpen={opened}
+      onClose={onClose}
+      title={title}
+    >
       <ProductForm
         initialValues={initialValues}
         onSubmit={handleSubmit}
         onCancel={onClose}
       />
-    </Modal>
+    </SimpleModal>
   );
 };
 

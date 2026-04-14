@@ -77,3 +77,20 @@ export const updateProduct = async (id: number, product: Partial<Product>): Prom
     throw error;
   }
 };
+
+export const deleteProduct = async (id: number): Promise<Product> => {
+  try {
+    const response = await fetch(`${API_URL}/products/${id}`, {
+      method: 'DELETE',
+    });
+    
+    if (!response.ok) {
+      throw new Error(`Error deleting product: ${response.statusText}`);
+    }
+    
+    return await response.json();
+  } catch (error) {
+    console.error(`Error deleting product with id ${id}:`, error);
+    throw error;
+  }
+};

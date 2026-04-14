@@ -26,8 +26,24 @@ const ProductForm: React.FC<ProductFormProps> = ({
   const form = useForm({
     initialValues,
     validate: {
-      title: (value) => (value.trim().length > 0 ? null : 'Title is required'),
-      stock: (value) => (Number.isInteger(value) && value >= 0 ? null : 'Stock must be a positive number'),
+      title: (value?: string) => {
+        if (!value || value.trim().length === 0) {
+          return 'Title is required';
+        }
+        return null;
+      },
+      stock: (value?: number) => {
+        if (value === undefined) {
+          return 'Stock is required';
+        }
+        if (!Number.isInteger(value)) {
+          return 'Stock must be a number';
+        }
+        if (value < 0) {
+          return 'Stock cannot be negative';
+        }
+        return null;
+      },
     },
   });
 
@@ -38,6 +54,7 @@ const ProductForm: React.FC<ProductFormProps> = ({
           withAsterisk
           label="Title"
           placeholder="Product title"
+          description="Title is required"
           {...form.getInputProps('title')}
           mb="md"
         />
@@ -53,19 +70,19 @@ const ProductForm: React.FC<ProductFormProps> = ({
           <NumberInput
             label="Price"
             placeholder="0.00"
-            precision={2}
             min={0}
             step={0.01}
+            decimalScale={2}
             {...form.getInputProps('price')}
           />
 
           <NumberInput
             label="Discount Percentage"
             placeholder="0.00"
-            precision={2}
             min={0}
             max={100}
             step={0.01}
+            decimalScale={2}
             {...form.getInputProps('discountPercentage')}
           />
         </Group>
@@ -74,10 +91,10 @@ const ProductForm: React.FC<ProductFormProps> = ({
           <NumberInput
             label="Rating"
             placeholder="0.0"
-            precision={1}
             min={0}
             max={5}
             step={0.1}
+            decimalScale={1}
             {...form.getInputProps('rating')}
           />
 
@@ -85,7 +102,9 @@ const ProductForm: React.FC<ProductFormProps> = ({
             withAsterisk
             label="Stock"
             placeholder="0"
+            description="Numbers only"
             min={0}
+            hideControls={false}
             {...form.getInputProps('stock')}
           />
         </Group>
@@ -104,9 +123,36 @@ const ProductForm: React.FC<ProductFormProps> = ({
           />
         </Group>
 
-        <Group position="right" mt="md">
-          <Button variant="outline" onClick={onCancel}>Cancel</Button>
-          <Button type="submit">Submit</Button>
+        <Group justify="flex-end" mt="xl" style={{ marginTop: '30px' }}>
+          <Button
+            variant="outline"
+            onClick={onCancel}
+            size="md"
+            style={{
+              fontWeight: 'bold',
+              padding: '0 20px',
+              height: '42px',
+              fontSize: '16px',
+              borderRadius: '6px'
+            }}
+          >
+            Cancel
+          </Button>
+          <Button
+            type="submit"
+            size="md"
+            style={{
+              fontWeight: 'bold',
+              padding: '0 20px',
+              height: '42px',
+              fontSize: '16px',
+              borderRadius: '6px',
+              background: 'linear-gradient(to right, #1c7ed6, #339af0)',
+              boxShadow: '0 2px 4px rgba(0,0,0,0.1)'
+            }}
+          >
+            Submit
+          </Button>
         </Group>
       </form>
     </Box>

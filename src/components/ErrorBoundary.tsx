@@ -49,7 +49,7 @@ class ErrorBoundary extends Component<Props, State> {
       return (
         <Container size="md" py="xl">
           <Card withBorder p="xl" radius="md">
-            <Title order={2} color="red" mb="md">Something went wrong</Title>
+            <Title order={2} c="red" mb="md">Something went wrong</Title>
             <Text mb="lg">
               {this.state.error?.message || 'An unexpected error occurred'}
             </Text>

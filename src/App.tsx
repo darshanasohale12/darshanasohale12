@@ -1,25 +1,35 @@
-import React from 'react';
-import logo from './logo.svg';
-import './App.css';
+import React, { lazy, Suspense } from 'react';
+import { MantineProvider, Center, Loader } from '@mantine/core';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+
+// Components
+import ErrorBoundary from './components/ErrorBoundary';
+
+// Lazy-loaded pages for code splitting
+const ProductListingPage = lazy(() => import('./pages/ProductListingPage'));
+const ProductDetailsPage = lazy(() => import('./pages/ProductDetailsPage'));
+
+// Loading fallback
+const LoadingFallback = () => (
+  <Center style={{ width: '100%', height: '100vh' }}>
+    <Loader size="xl" />
+  </Center>
+);
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.tsx</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <ErrorBoundary>
+      <MantineProvider>
+        <Router>
+          <Suspense fallback={<LoadingFallback />}>
+            <Routes>
+              <Route path="/" element={<ProductListingPage />} />
+              <Route path="/product/:id" element={<ProductDetailsPage />} />
+            </Routes>
+          </Suspense>
+        </Router>
+      </MantineProvider>
+    </ErrorBoundary>
   );
 }
 
